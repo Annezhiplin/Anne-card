@@ -52,6 +52,24 @@ summary{cursor:pointer;font-weight:700;color:var(--brown);padding:6px 0;list-sty
 footer a{display:inline-block;padding:10px 4px}
 @media(max-width:720px){.wrap{padding:13px 12px 28px}.top{justify-content:center;padding-bottom:12px}.brand{width:100%;text-align:center}.nav{justify-content:center}.cards{grid-template-columns:1fr;gap:16px;max-width:460px;margin:auto}.card-body{padding:18px;gap:11px}h1,h2{font-size:27px}.panel{padding:18px}.panel-grid{grid-template-columns:1fr}.hero{aspect-ratio:1/1}.description{font-size:16px}.details dd{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* LINE-style mobile carousel; desktop layout and original image stay intact. */
+.mobile-only{display:none}
+@media(max-width:720px){
+  .cards{display:flex;grid-template-columns:none;gap:11px;max-width:none;margin:0 -12px;padding:0 12px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:12px;align-items:stretch;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .cards .card{flex:0 0 clamp(235px,76vw,350px);scroll-snap-align:start;border-radius:17px;box-shadow:none}
+  .cards .card-body{padding:17px 14px 12px;gap:7px}
+  .cards h1,.cards h2{font-size:24px}
+  .cards .subtitle{font-size:16px}
+  .cards .eyebrow{font-size:12px;letter-spacing:0}
+  .cards .description{font-size:15px;line-height:1.45;white-space:pre-line}
+  .cards .actions{gap:6px;padding-top:14px}
+  .cards .btn{font-weight:550;font-size:16px;min-height:43px;border-radius:8px}
+  .cards .details,.cards .desktop-only{display:none}
+  .mobile-only{display:block}
+  .mobile-only.btn{display:flex}
+  .swipe-note{font-size:13px;color:var(--muted);text-align:center;margin:0 0 8px}
+}
 </style>
 <script defer src="line-card/card-app.js?v=20261230-2"></script>
 </head>
@@ -63,6 +81,7 @@ footer a{display:inline-block;padding:10px 4px}
 <a href="#personal">個人名片</a><a href="#tailor">西裝訂製</a><a href="#skincare">肌膚管理</a><a href="#share">分享名片</a>
 </nav>
 </header>
+<p class="mobile-only swipe-note">左右滑動查看更多服務</p>
 <section class="cards" aria-label="個人與專業服務">
 <article class="card" id="personal">
 <img class="hero" src="line-card/anne.jpg" width="640" height="640" alt="林芷平 Anne，個人形象美學顧問">
@@ -71,11 +90,14 @@ footer a{display:inline-block;padding:10px 4px}
 <h1>林芷平 Anne</h1>
 <p class="subtitle">個人形象美學顧問</p>
 <hr class="rule">
+<p class="description mobile-only">Lé Tailor 台灣區負責人・西裝設計師
+Rene-Cell 卡麗斯・肌膚管理顧問</p>
 <dl class="details"><div><dt>Lé Tailor</dt><dd>台灣區域負責人・西裝設計師</dd></div><div><dt>Rene-Cell 卡麗斯</dt><dd>肌膚管理顧問</dd></div><div><dt>英國 Kingston University</dt><dd>MA Fashion 時尚設計碩士</dd></div><div><dt>15 年時尚產業經驗</dt><dd>服裝設計 × 形象管理</dd></div></dl>
 <div class="actions">
 <a class="btn primary" href="https://line.me/ti/p/OzcqMaJYTX">加我 LINE 好友</a>
+<a class="btn secondary mobile-only" href="#original-card" onclick="document.getElementById('original-card').open=true">開啟電子名片</a>
 <a class="btn secondary" href="#share">分享給好友</a>
-<span class="btn outline" aria-disabled="true">加入官方 LINE（尚未開放）</span>
+<span class="btn outline desktop-only" aria-disabled="true">加入官方 LINE（尚未開放）</span>
 </div></div></article>
 <article class="card" id="tailor">
 <img class="hero" src="line-card/tailor.jpg" width="640" height="640" alt="Lé Tailor 香港西裝">
@@ -84,11 +106,15 @@ footer a{display:inline-block;padding:10px 4px}
 <h2>西裝訂製服務</h2>
 <p class="subtitle">個人 × 企業 × 團隊</p>
 <hr class="rule">
+<p class="description mobile-only">量身訂製西裝／襯衫
+羊毛大衣／商務外套
+企業制服／團體訂製
+形象管理學講座</p>
 <dl class="details"><div><dt>量身訂製西裝／襯衫</dt><dd>版型設計・布料挑選・細節訂製</dd></div><div><dt>羊毛大衣／商務外套</dt><dd>秋冬質感・經典耐穿</dd></div><div><dt>企業制服／團體訂製</dt><dd>團隊形象・一致專業</dd></div><div><dt>形象管理學講座</dt><dd>為保險、金融及業務團隊設計</dd></div></dl>
 <div class="actions">
 <a class="btn primary service-link" href="?service=tailor#contact" data-service="tailor">預約諮詢／訂製</a>
 <a class="btn secondary service-link" href="?service=workshop#contact" data-service="workshop">詢問西裝工作坊</a>
-<a class="btn outline service-link" href="?service=talk#contact" data-service="talk">企業講座／團體合作</a>
+<a class="btn outline service-link desktop-only" href="?service=talk#contact" data-service="talk">企業講座／團體合作</a>
 </div></div></article>
 <article class="card" id="skincare">
 <img class="hero" src="line-card/skincare.jpg" width="640" height="640" alt="Rene-Cell 肌膚管理">
@@ -97,6 +123,8 @@ footer a{display:inline-block;padding:10px 4px}
 <h2>肌膚管理服務</h2>
 <p class="subtitle">修護 × 強化 × 緊緻</p>
 <hr class="rule">
+<p class="description mobile-only">精準肌膚修護・敏感肌調理
+緊緻拉提・一對一膚質諮詢</p>
 <dl class="details"><div><dt>精準肌膚修護</dt><dd>肌膚保養・強化屏障</dd></div><div><dt>敏感肌調理</dt><dd>舒緩與日常保濕照護</dd></div><div><dt>緊緻拉提</dt><dd>肌膚保養與實際體驗</dd></div><div><dt>一對一膚質諮詢</dt><dd>客製保養規劃・體驗與追蹤</dd></div></dl>
 <div class="actions">
 <a class="btn primary service-link" href="?service=skin#contact" data-service="skin">預約體驗／諮詢</a>
@@ -126,7 +154,7 @@ footer a{display:inline-block;padding:10px 4px}
 <p class="status" id="share-flex-message" role="status" aria-live="polite"></p>
 <p class="note">三張滑動名片需要 LINE 的分享功能。如果無法開啟，可直接分享或複製網址。</p>
 </section>
-<details class="full-card">
+<details class="full-card" id="original-card">
 <summary>查看原版完整名片</summary>
 <img class="original" src="line-card/anne-original.jpg" width="1024" height="1536" loading="lazy" alt="Anne 原始完整名片圖，包含西裝訂製、工作坊與肌膚管理服務">
 <p class="note">原圖供閱覽；請使用上方實際按鈕聯絡或分享。</p>
