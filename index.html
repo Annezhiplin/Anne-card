@@ -13,7 +13,7 @@
 <style>
 :root{color-scheme:light;--paper:#f6ece3;--bg:#e9d8ca;--ink:#36251b;--muted:#604a3c;--brown:#62452c;--soft:#85654d;--line:#ddc9b8;--white:#fff;--shadow:0 6px 20px rgba(79,49,31,.10)}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:12px}
+html{scroll-behavior:auto;scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
 a{color:var(--brown)}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a16b3f;outline-offset:3px}
@@ -23,7 +23,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;text-decoration:none;font-size:14px;font-weight:650;border:1px solid #b99680;border-radius:999px;background:#fbf3eb}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
 .card{min-width:0;display:flex;flex-direction:column;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
-.hero{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.hero{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .card-body{display:flex;flex:1;flex-direction:column;padding:19px 18px 16px;gap:10px}
 .eyebrow{margin:0;color:#77563a;font-size:13px;font-weight:750;letter-spacing:.07em}
 h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(23px,2.6vw,29px);line-height:1.2;letter-spacing:.01em}h3{font-size:20px;line-height:1.3}
@@ -65,7 +65,7 @@ footer a{display:inline-block;padding:10px 4px}
 </header>
 <section class="cards" aria-label="個人與專業服務">
 <article class="card" id="personal">
-<img class="hero" src="line-card/anne.jpg" width="600" height="600" alt="林芷平 Anne，個人形象美學顧問">
+<img class="hero" src="line-card/anne.jpg" width="640" height="640" alt="林芷平 Anne，個人形象美學顧問">
 <div class="card-body">
 <p class="eyebrow">PERSONAL CARD</p>
 <h1>林芷平 Anne</h1>
@@ -78,7 +78,7 @@ footer a{display:inline-block;padding:10px 4px}
 <span class="btn outline" aria-disabled="true">加入官方 LINE（尚未開放）</span>
 </div></div></article>
 <article class="card" id="tailor">
-<img class="hero" src="line-card/tailor.jpg" width="600" height="600" alt="Lé Tailor 香港西裝">
+<img class="hero" src="line-card/tailor.jpg" width="640" height="640" alt="Lé Tailor 香港西裝">
 <div class="card-body">
 <p class="eyebrow">MY SERVICES</p>
 <h2>西裝訂製服務</h2>
@@ -86,12 +86,12 @@ footer a{display:inline-block;padding:10px 4px}
 <hr class="rule">
 <dl class="details"><div><dt>量身訂製西裝／襯衫</dt><dd>版型設計・布料挑選・細節訂製</dd></div><div><dt>羊毛大衣／商務外套</dt><dd>秋冬質感・經典耐穿</dd></div><div><dt>企業制服／團體訂製</dt><dd>團隊形象・一致專業</dd></div><div><dt>形象管理學講座</dt><dd>為保險、金融及業務團隊設計</dd></div></dl>
 <div class="actions">
-<a class="btn primary service-link" href="#contact" data-service="tailor">預約諮詢／訂製</a>
-<a class="btn secondary service-link" href="#contact" data-service="workshop">詢問西裝工作坊</a>
-<a class="btn outline service-link" href="#contact" data-service="talk">企業講座／團體合作</a>
+<a class="btn primary service-link" href="?service=tailor#contact" data-service="tailor">預約諮詢／訂製</a>
+<a class="btn secondary service-link" href="?service=workshop#contact" data-service="workshop">詢問西裝工作坊</a>
+<a class="btn outline service-link" href="?service=talk#contact" data-service="talk">企業講座／團體合作</a>
 </div></div></article>
 <article class="card" id="skincare">
-<img class="hero" src="line-card/skincare.jpg" width="600" height="600" alt="Rene-Cell 肌膚管理">
+<img class="hero" src="line-card/skincare.jpg" width="640" height="640" alt="Rene-Cell 肌膚管理">
 <div class="card-body">
 <p class="eyebrow">SKINCARE SERVICE</p>
 <h2>肌膚管理服務</h2>
@@ -99,8 +99,8 @@ footer a{display:inline-block;padding:10px 4px}
 <hr class="rule">
 <dl class="details"><div><dt>精準肌膚修護</dt><dd>肌膚保養・強化屏障</dd></div><div><dt>敏感肌調理</dt><dd>舒緩與日常保濕照護</dd></div><div><dt>緊緻拉提</dt><dd>肌膚保養與實際體驗</dd></div><div><dt>一對一膚質諮詢</dt><dd>客製保養規劃・體驗與追蹤</dd></div></dl>
 <div class="actions">
-<a class="btn primary service-link" href="#contact" data-service="skin">預約體驗／諮詢</a>
-<a class="btn secondary service-link" href="#contact" data-service="products">了解服務與產品</a>
+<a class="btn primary service-link" href="?service=skin#contact" data-service="skin">預約體驗／諮詢</a>
+<a class="btn secondary service-link" href="?service=products#contact" data-service="products">了解服務與產品</a>
 </div></div></article>
 </section>
 <section class="panel" id="contact" tabindex="-1" aria-labelledby="contact-title">
