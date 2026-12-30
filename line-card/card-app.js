@@ -389,8 +389,13 @@ byId('open-in-line').href=SHARE_URL;
 byId('copy-card').addEventListener('click', async()=>{
   if (await copyText(LIFF_URL)) status('share-flex-message','電子名片網址已複製，可以貼到 LINE 或其他聊天軟體。');
   else {
-    window.prompt('請複製電子名片網址：',LIFF_URL);
-    status('share-flex-message','也可使用「用 LINE 分享連結」。');
+    status('share-flex-message','請長按下方連結複製，或使用「用 LINE 分享連結」。');
+    const field=document.createElement('input');
+    field.type='url'; field.value=LIFF_URL; field.readOnly=true;
+    field.setAttribute('aria-label','可手動複製的電子名片連結');
+    field.style.cssText='display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #bc9f8b;border-radius:8px;background:#fffaf6;color:#36251b';
+    byId('share-flex-message').append(field);
+    field.focus(); field.select();
   }
 });
 byId('save-contact').addEventListener('click', ()=>{
@@ -435,6 +440,10 @@ shareButton.addEventListener('click', async()=>{
       return;
     }
     if (!sdk.isLoggedIn()) {
+      if(sdk.isInClient()) {
+        status('share-flex-message','請重新從 LINE 聊天室開啟名片，或直接使用「用 LINE 分享連結」。');
+        return;
+      }
       status('share-flex-message','三張名片分享需要 LINE 登入，登入後請再次點選分享。');
       sdk.login({redirectUri:ENDPOINT+'?share=1&v=carousel'});
       return;
