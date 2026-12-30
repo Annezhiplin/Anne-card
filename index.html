@@ -1,8 +1,138 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9d8ca"><title>林芷平 Anne｜電子名片</title><meta name="description" content="Anne 林芷平｜Lé Tailor 西裝訂製・Rene-Cell 肌膚管理"><style>*{box-sizing:border-box}body{margin:0;background:#e9d8ca;font-family:system-ui,-apple-system,sans-serif}.wrap{width:min(100%,768px);margin:auto;position:relative;line-height:0}.card{width:100%;height:auto;display:block}.hotspot{position:absolute;display:block;border-radius:12px;cursor:pointer;outline-offset:2px}.hotspot:focus-visible{outline:3px solid #2376d5}.hotspot:hover{background:rgba(255,255,255,.13)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}footer{text-align:center;padding:14px 10px 24px;font-size:12px;color:#644a3a;line-height:1.6}footer button{font:inherit;background:none;border:0;text-decoration:underline;color:inherit;cursor:pointer}</style></head><body><main class="wrap"><img class="card" alt="林芷平 Anne 電子名片：個人形象美學顧問、Lé Tailor 西裝訂製、Rene-Cell 肌膚管理、西裝工作坊與肌膚管理體驗" src="line-card/anne-original.jpg" width="1024" height="1536">
-<button class="hotspot" style="left:2.2%;top:59.55%;width:30.6%;height:3.25%;border:0;background:transparent;cursor:default" type="button" aria-label="加入官方 LINE（尚未開放）" title="官方 LINE 尚未開放" onclick="document.getElementById('share-flex-message').textContent='官方 LINE 尚未開放，請使用下方個人 LINE 聯絡方式。';document.getElementById('share-flex-message').scrollIntoView({block:'center'});return false"><span class="sr">官方 LINE 尚未開放</span></button>
-<a class="hotspot" style="left:2.2%;top:63.3%;width:30.6%;height:3.35%" href="https://line.me/ti/p/OzcqMaJYTX" target="_blank" rel="noopener" aria-label="開啟 Anne 個人 LINE 聯絡方式" title="Anne 個人 LINE 聯絡方式"></a>
-<a class="hotspot" style="left:36.4%;top:63.3%;width:29.3%;height:3.35%" href="https://line.me/ti/p/OzcqMaJYTX" target="_blank" rel="noopener" aria-label="LINE 預約西裝訂製"></a>
-<a class="hotspot" style="left:69.4%;top:63.3%;width:28.8%;height:3.35%" href="https://line.me/ti/p/OzcqMaJYTX" target="_blank" rel="noopener" aria-label="LINE 預約肌膚體驗"></a>
-<a class="hotspot" style="left:69.1%;top:74.4%;width:28.9%;height:3.7%" href="https://line.me/ti/p/OzcqMaJYTX" target="_blank" rel="noopener" aria-label="詢問西裝工作坊近期場次及報名"></a>
-<a class="hotspot" style="left:70.4%;top:88.5%;width:27.7%;height:3.5%" href="https://line.me/ti/p/OzcqMaJYTX" target="_blank" rel="noopener" aria-label="透過 LINE 了解肌膚管理服務與產品"></a>
-</main><footer>Anne 林芷平 · <button onclick="saveContact()">儲存聯絡人</button> · <a href="https://line.me/ti/p/OzcqMaJYTX" target="_blank" rel="noopener">個人 LINE 聯絡方式</a><div style="margin-top:10px"><button id="share-flex-card" type="button" style="background:#63432E;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px">分享給 LINE 好友</button><div id="share-flex-message" role="status"></div></div></footer><script>const line='https://line.me/ti/p/OzcqMaJYTX';async function shareCard(){const url=location.protocol==='file:'?line:location.href;try{if(navigator.share){await navigator.share({title:'林芷平 Anne｜電子名片',text:'Lé Tailor 西裝訂製・Rene-Cell 肌膚管理',url});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);alert('連結已複製，可以貼到 LINE 分享。')}catch(e){prompt('複製此連結分享至 LINE：',url)}}function saveContact(){const v='BEGIN:VCARD\r\nVERSION:3.0\r\nFN:林芷平 Anne\r\nN:林;芷平;;;\r\nORG:Lé Tailor / Rene-Cell\r\nTITLE:個人形象美學顧問\r\nURL:'+line+'\r\nEND:VCARD\r\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));a.download='Anne_林芷平.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}</script><script defer src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script><script defer src="line-card/share-carousel.js?v=20261230-1"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9d8ca">
+<title>林芷平 Anne｜電子名片</title>
+<meta name="description" content="Anne 林芷平｜Lé Tailor 西裝訂製・Rene-Cell 肌膚管理">
+<meta property="og:title" content="林芷平 Anne｜電子名片">
+<meta property="og:description" content="個人形象美學顧問｜西裝訂製・肌膚管理">
+<meta property="og:image" content="https://annezhiplin.github.io/Anne-card/line-card/anne.jpg">
+<meta property="og:url" content="https://annezhiplin.github.io/Anne-card/">
+<style>
+:root{color-scheme:light;--paper:#f6ece3;--bg:#e9d8ca;--ink:#36251b;--muted:#604a3c;--brown:#62452c;--soft:#85654d;--line:#ddc9b8;--white:#fff;--shadow:0 6px 20px rgba(79,49,31,.10)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--brown)}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a16b3f;outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 36px;padding-bottom:max(36px,env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 0 16px}
+.brand{font-size:20px;letter-spacing:.015em;font-weight:750;margin:0}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;text-decoration:none;font-size:14px;font-weight:650;border:1px solid #b99680;border-radius:999px;background:#fbf3eb}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.card{min-width:0;display:flex;flex-direction:column;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.hero{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.card-body{display:flex;flex:1;flex-direction:column;padding:19px 18px 16px;gap:10px}
+.eyebrow{margin:0;color:#77563a;font-size:13px;font-weight:750;letter-spacing:.07em}
+h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(23px,2.6vw,29px);line-height:1.2;letter-spacing:.01em}h3{font-size:20px;line-height:1.3}
+.subtitle{color:var(--ink);font-weight:700}.rule{height:1px;background:var(--line);border:0;margin:2px 0}
+.description{color:var(--muted);font-size:16px}
+.description ul{padding-left:19px;margin:0;line-height:1.6}
+.details{display:grid;gap:10px;color:var(--muted);margin:0}.details div{display:grid;gap:2px}.details dt{font-weight:730;color:var(--ink)}.details dd{margin:0;font-size:14px}
+.actions{display:grid;gap:8px;margin-top:auto;padding-top:12px}
+.btn{display:flex;justify-content:center;align-items:center;min-height:48px;padding:11px 12px;border:1px solid transparent;border-radius:10px;text-align:center;text-decoration:none;font-weight:650;line-height:1.3;cursor:pointer;white-space:normal;word-break:keep-all}
+.btn.primary{background:var(--brown);color:white}.btn.secondary{background:var(--soft);color:white}.btn.outline{border-color:#ae8d72;color:var(--brown);background:transparent}.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn[aria-disabled="true"]{opacity:.6;cursor:default}.btn:active:not(:disabled){filter:brightness(.93)}
+.panel{margin-top:18px;background:var(--paper);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.panel>h2{font-size:24px}.panel>p{margin-top:8px;color:var(--muted)}
+.panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.panel-grid .btn{width:100%}.field{display:grid;gap:6px;margin-top:16px}.field label{font-weight:700}
+textarea,select{color:var(--ink);background:#fffaf6;border:1px solid #bc9f8b;border-radius:9px;padding:11px;width:100%}
+textarea{resize:vertical;min-height:90px;line-height:1.5}
+.note,.status{font-size:14px;color:var(--muted);line-height:1.5;margin-top:9px}
+.status:empty{display:none}.status{font-weight:650}.status[role="status"]{min-height:1.4em}
+.share-panel{border:1px solid #b99680}.share-panel:focus,.panel:focus{outline:none}
+.full-card{margin-top:18px;padding:14px 16px;border:1px solid #b99680;border-radius:14px;background:#f6ece3}
+summary{cursor:pointer;font-weight:700;color:var(--brown);padding:6px 0;list-style-position:inside}
+.original{display:block;width:min(100%,768px);height:auto;margin:14px auto 0;border-radius:10px}
+.footer{text-align:center;font-size:14px;color:var(--muted);line-height:1.6;padding-top:18px}
+.footer button{font:inherit;color:var(--brown);border:0;background:none;text-decoration:underline;cursor:pointer;min-height:42px;padding:8px}
+footer a{display:inline-block;padding:10px 4px}
+@media(max-width:720px){.wrap{padding:13px 12px 28px}.top{justify-content:center;padding-bottom:12px}.brand{width:100%;text-align:center}.nav{justify-content:center}.cards{grid-template-columns:1fr;gap:16px;max-width:460px;margin:auto}.card-body{padding:18px;gap:11px}h1,h2{font-size:27px}.panel{padding:18px}.panel-grid{grid-template-columns:1fr}.hero{aspect-ratio:1/1}.description{font-size:16px}.details dd{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script defer src="line-card/card-app.js?v=20261230-2"></script>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<p class="brand">Anne 林芷平</p>
+<nav class="nav" aria-label="名片導覽">
+<a href="#personal">個人名片</a><a href="#tailor">西裝訂製</a><a href="#skincare">肌膚管理</a><a href="#share">分享名片</a>
+</nav>
+</header>
+<section class="cards" aria-label="個人與專業服務">
+<article class="card" id="personal">
+<img class="hero" src="line-card/anne.jpg" width="600" height="600" alt="林芷平 Anne，個人形象美學顧問">
+<div class="card-body">
+<p class="eyebrow">PERSONAL CARD</p>
+<h1>林芷平 Anne</h1>
+<p class="subtitle">個人形象美學顧問</p>
+<hr class="rule">
+<dl class="details"><div><dt>Lé Tailor</dt><dd>台灣區域負責人・西裝設計師</dd></div><div><dt>Rene-Cell 卡麗斯</dt><dd>肌膚管理顧問</dd></div><div><dt>英國 Kingston University</dt><dd>MA Fashion 時尚設計碩士</dd></div><div><dt>15 年時尚產業經驗</dt><dd>服裝設計 × 形象管理</dd></div></dl>
+<div class="actions">
+<a class="btn primary" href="https://line.me/ti/p/OzcqMaJYTX">加我 LINE 好友</a>
+<a class="btn secondary" href="#share">分享給好友</a>
+<span class="btn outline" aria-disabled="true">加入官方 LINE（尚未開放）</span>
+</div></div></article>
+<article class="card" id="tailor">
+<img class="hero" src="line-card/tailor.jpg" width="600" height="600" alt="Lé Tailor 香港西裝">
+<div class="card-body">
+<p class="eyebrow">MY SERVICES</p>
+<h2>西裝訂製服務</h2>
+<p class="subtitle">個人 × 企業 × 團隊</p>
+<hr class="rule">
+<dl class="details"><div><dt>量身訂製西裝／襯衫</dt><dd>版型設計・布料挑選・細節訂製</dd></div><div><dt>羊毛大衣／商務外套</dt><dd>秋冬質感・經典耐穿</dd></div><div><dt>企業制服／團體訂製</dt><dd>團隊形象・一致專業</dd></div><div><dt>形象管理學講座</dt><dd>為保險、金融及業務團隊設計</dd></div></dl>
+<div class="actions">
+<a class="btn primary service-link" href="#contact" data-service="tailor">預約諮詢／訂製</a>
+<a class="btn secondary service-link" href="#contact" data-service="workshop">詢問西裝工作坊</a>
+<a class="btn outline service-link" href="#contact" data-service="talk">企業講座／團體合作</a>
+</div></div></article>
+<article class="card" id="skincare">
+<img class="hero" src="line-card/skincare.jpg" width="600" height="600" alt="Rene-Cell 肌膚管理">
+<div class="card-body">
+<p class="eyebrow">SKINCARE SERVICE</p>
+<h2>肌膚管理服務</h2>
+<p class="subtitle">修護 × 強化 × 緊緻</p>
+<hr class="rule">
+<dl class="details"><div><dt>精準肌膚修護</dt><dd>肌膚保養・強化屏障</dd></div><div><dt>敏感肌調理</dt><dd>舒緩與日常保濕照護</dd></div><div><dt>緊緻拉提</dt><dd>肌膚保養與實際體驗</dd></div><div><dt>一對一膚質諮詢</dt><dd>客製保養規劃・體驗與追蹤</dd></div></dl>
+<div class="actions">
+<a class="btn primary service-link" href="#contact" data-service="skin">預約體驗／諮詢</a>
+<a class="btn secondary service-link" href="#contact" data-service="products">了解服務與產品</a>
+</div></div></article>
+</section>
+<section class="panel" id="contact" tabindex="-1" aria-labelledby="contact-title">
+<h2 id="contact-title">預約與聯絡 Anne</h2>
+<p id="contact-description">選擇想詢問的服務，再透過個人 LINE 聯絡我。</p>
+<div class="field"><label for="service-select">詢問項目</label><select id="service-select">
+<option value="contact">一般聯絡</option><option value="tailor">西裝訂製／諮詢</option><option value="workshop">西裝工作坊</option><option value="talk">企業形象講座／團體合作</option><option value="skin">肌膚管理體驗</option><option value="products">肌膚管理服務與產品</option>
+</select></div>
+<div class="field"><label for="inquiry">詢問訊息（可自行修改）</label><textarea id="inquiry" rows="3">Anne 你好，我想與你聯絡，請問方便聊聊嗎？</textarea></div>
+<div class="panel-grid"><button class="btn outline" id="copy-inquiry" type="button">複製詢問訊息</button><a class="btn primary" id="line-contact" href="https://line.me/ti/p/OzcqMaJYTX">開啟 Anne 個人 LINE</a></div>
+<p class="note">複製訊息後，開啟 LINE 加好友或進入聊天，再貼上送出。若在電腦上顯示 QR code，可用手機 LINE 掃描加入。</p>
+<p class="status" id="contact-status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel share-panel" id="share" tabindex="-1" aria-labelledby="share-title">
+<h2 id="share-title">分享電子名片</h2>
+<p>把這三張滑動名片分享給 LINE 好友，或直接傳送名片連結。</p>
+<div class="panel-grid">
+<button class="btn primary" id="share-flex-card" type="button">分享三張 LINE 名片</button>
+<a class="btn secondary" id="share-text" href="https://line.me/R/share?text=https%3A%2F%2Fliff.line.me%2F2012619906-dSxl9LHV">用 LINE 分享連結</a>
+<button class="btn outline" id="copy-card" type="button">複製電子名片網址</button>
+<a class="btn outline" href="https://liff.line.me/2012619906-dSxl9LHV?share=1" id="open-in-line">在 LINE 開啟分享頁</a>
+</div>
+<p class="status" id="share-flex-message" role="status" aria-live="polite"></p>
+<p class="note">三張滑動名片需要 LINE 的分享功能。如果無法開啟，可直接分享或複製網址。</p>
+</section>
+<details class="full-card">
+<summary>查看原版完整名片</summary>
+<img class="original" src="line-card/anne-original.jpg" width="1024" height="1536" loading="lazy" alt="Anne 原始完整名片圖，包含西裝訂製、工作坊與肌膚管理服務">
+<p class="note">原圖供閱覽；請使用上方實際按鈕聯絡或分享。</p>
+</details>
+<noscript><p class="panel">如無法使用互動功能，請直接開啟 <a href="https://line.me/ti/p/OzcqMaJYTX">Anne 個人 LINE</a>，或 <a href="https://annezhiplin.github.io/Anne-card/">使用一般網頁名片</a>。</p></noscript>
+<footer class="footer">Anne 林芷平 · <button id="save-contact" type="button">儲存聯絡人</button> · <a href="https://line.me/ti/p/OzcqMaJYTX">個人 LINE</a></footer>
+</main>
+</body>
+</html>
